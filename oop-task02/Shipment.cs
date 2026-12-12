@@ -149,7 +149,7 @@ namespace task1_oop
         {
         }
 
-        public Shipment(string trackingCode, string description,decimal weight, decimal deliveryFee,DeliveryAddress destination)
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             this.trackingCode = "Unknown";
             this.description = "Unknown";
@@ -209,7 +209,7 @@ namespace task1_oop
 
     public class StandardShipment : Shipment
     {
-        public StandardShipment(string trackingCode, string description,decimal weight,decimal deliveryFee,
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
             DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
@@ -251,8 +251,8 @@ namespace task1_oop
             }
         }
 
-        public ExpressShipment(string trackingCode, string description, decimal weight,decimal deliveryFee,
-            DeliveryAddress destination, decimal extraFee): base(trackingCode, description, weight, deliveryFee, destination)
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+            DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
         }
@@ -308,7 +308,7 @@ namespace task1_oop
             }
         }
 
-        public InternationalShipment( string trackingCode,string description, decimal weight, decimal deliveryFee,
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
             DeliveryAddress destination, string destinationCountry, decimal customsFee) : base(trackingCode, description,
              weight, deliveryFee, destination)
         {
@@ -319,7 +319,7 @@ namespace task1_oop
 
     #endregion
 
-    #region Q5
+    #region Assignment02 Q3 
 
     // Create a DeliveryCenter struct
 
@@ -345,14 +345,15 @@ namespace task1_oop
     // Solution
     public class DeliveryCenter
     {
-        private Shipment[] shipments;
+        private Shipment?[] shipments;
+        public string CenterName { get; set; } = "";
 
         public DeliveryCenter()
         {
-            shipments = new Shipment[10];
+            shipments = new Shipment?[20];
         }
 
-        public Shipment this[int index]
+        public Shipment? this[int index]
         {
             get
             {
@@ -361,7 +362,7 @@ namespace task1_oop
                     return shipments[index];
                 }
 
-                return default;
+                return null;
             }
 
             set
@@ -373,21 +374,19 @@ namespace task1_oop
             }
         }
 
-        public Shipment this[string trackingCode]
+        public Shipment? this[string trackingCode]
         {
             get
             {
                 for (int i = 0; i < shipments.Length; i++)
                 {
-                    if (!string.IsNullOrWhiteSpace(
-                        shipments[i].TrackingCode) &&
-                        shipments[i].TrackingCode == trackingCode)
+                    if (shipments[i] != null && shipments[i]?.TrackingCode == trackingCode)
                     {
                         return shipments[i];
                     }
                 }
 
-                return default;
+                return null;
             }
         }
 
@@ -395,8 +394,7 @@ namespace task1_oop
         {
             for (int i = 0; i < shipments.Length; i++)
             {
-                if (string.IsNullOrWhiteSpace(
-                    shipments[i].TrackingCode))
+                if (shipments[i] == null)
                 {
                     shipments[i] = shipment;
                     return true;
@@ -405,8 +403,36 @@ namespace task1_oop
 
             return false;
         }
+
+        // Remove a shipment by its tracking code :
+        // Return true if removed, otherwise false :
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i] != null && shipments[i]?.TrackingCode == trackingCode)
+                {
+                    shipments[i] = null;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Print all shipments stored in the delivery center
+        public void PrintAllShipments()
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                shipments[i]?.PrintShipment();
+            }
+        }
+
+
     }
+       #endregion
 
-    #endregion
 
+    
 }
