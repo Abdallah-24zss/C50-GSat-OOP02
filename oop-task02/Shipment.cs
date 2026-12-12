@@ -47,14 +47,21 @@ namespace task1_oop
     // - EstimatedCost: calculated property that returns
     //   DeliveryFee + (Weight * 5).
     // - EstimatedCost must not be stored in a separate field.
-
-
     // Solution
-    public struct Shipment
+
+
+    // Assignment02 - Q1 (Practical)
+    // Shipment Class
+
+    // Reuse Shipment from Assignment 01.
+    // Keep all properties and validation rules.
+    // Keep constructor overloading.
+    // Keep EstimatedCost, UpdateDeliveryFee()and PrintShipment().
+    public class Shipment
     {
         private string trackingCode;
         private string description;
-        private double weight;
+        private decimal weight;
         private decimal deliveryFee;
 
         public string TrackingCode
@@ -85,7 +92,7 @@ namespace task1_oop
             }
         }
 
-        public double Weight
+        public decimal Weight
         {
             get
             {
@@ -115,11 +122,11 @@ namespace task1_oop
 
         public DeliveryAddress Destination { get; set; }
 
-        public decimal EstimatedCost
+        public virtual decimal EstimatedCost
         {
             get
             {
-                return DeliveryFee + (decimal)(Weight * 5);
+                return DeliveryFee + (Weight * 5);
             }
         }
 
@@ -142,7 +149,7 @@ namespace task1_oop
         {
         }
 
-        public Shipment(string trackingCode, string description,double weight, decimal deliveryFee,DeliveryAddress destination)
+        public Shipment(string trackingCode, string description,decimal weight, decimal deliveryFee,DeliveryAddress destination)
         {
             this.trackingCode = "Unknown";
             this.description = "Unknown";
@@ -216,7 +223,7 @@ namespace task1_oop
 
 
     // Solution
-    public struct DeliveryCenter
+    public class DeliveryCenter
     {
         private Shipment[] shipments;
 
