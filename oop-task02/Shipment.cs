@@ -199,6 +199,126 @@ namespace task1_oop
     #endregion
 
 
+    #region Assignment02 Q2 (A) - StandardShipment
+
+    // Create a class named StandardShipment that inherits from Shipment.
+    // No additional properties.
+    // Use constructor chaining.
+
+    // Solution
+
+    public class StandardShipment : Shipment
+    {
+        public StandardShipment(string trackingCode, string description,decimal weight,decimal deliveryFee,
+            DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+    }
+
+    #endregion
+
+    #region Assignment02 Q2 (B) - ExpressShipment
+
+    // Create ExpressShipment that inherits from Shipment.
+    // Add ExtraFee with validation.
+    // Override EstimatedCost.
+    // Use constructor chaining.
+
+    // Solution
+
+    public class ExpressShipment : Shipment
+    {
+        private decimal extraFee;
+
+        public decimal ExtraFee
+        {
+            get
+            {
+                return extraFee;
+            }
+            set
+            {
+                if (value >= 0)
+                    extraFee = value;
+            }
+        }
+
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return base.EstimatedCost + ExtraFee;
+            }
+        }
+
+        public ExpressShipment(string trackingCode, string description, decimal weight,decimal deliveryFee,
+            DeliveryAddress destination, decimal extraFee): base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            ExtraFee = extraFee;
+        }
+    }
+
+    #endregion
+
+    #region Assignment02 Q2 (C) - InternationalShipment
+
+    // Create InternationalShipment that inherits from Shipment.
+    // Add DestinationCountry and CustomsFee with validation.
+    // Override EstimatedCost.
+    // Use constructor chaining.
+
+    // Solution
+
+    public class InternationalShipment : Shipment
+    {
+        private string destinationCountry = "Unknown";
+        private decimal customsFee;
+
+        public string DestinationCountry
+        {
+            get
+            {
+                return destinationCountry;
+            }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    destinationCountry = value;
+            }
+        }
+
+        public decimal CustomsFee
+        {
+            get
+            {
+                return customsFee;
+            }
+            set
+            {
+                if (value >= 0)
+                    customsFee = value;
+            }
+        }
+
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return base.EstimatedCost + CustomsFee;
+            }
+        }
+
+        public InternationalShipment( string trackingCode,string description, decimal weight, decimal deliveryFee,
+            DeliveryAddress destination, string destinationCountry, decimal customsFee) : base(trackingCode, description,
+             weight, deliveryFee, destination)
+        {
+            DestinationCountry = destinationCountry;
+            CustomsFee = customsFee;
+        }
+    }
+
+    #endregion
+
     #region Q5
 
     // Create a DeliveryCenter struct
