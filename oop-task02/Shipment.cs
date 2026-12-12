@@ -182,7 +182,7 @@ namespace task1_oop
             }
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Description}");
@@ -220,6 +220,14 @@ namespace task1_oop
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
             DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
+        }
+
+        // Override PrintShipment to display the shipment type :
+        public override void PrintShipment()
+        {
+            Console.WriteLine("\nStandard Shipment");
+            base.PrintShipment();
+            Console.WriteLine("--------------------------------");
         }
     }
 
@@ -263,6 +271,15 @@ namespace task1_oop
             DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
+        }
+        // Override PrintShipment to display the shipment type and the extra fee
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("\nExpress Shipment");
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
+            Console.WriteLine("--------------------------------");
         }
     }
 
@@ -322,6 +339,17 @@ namespace task1_oop
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
+        }
+
+        // Override PrintShipment to display the shipment type, destination country and customs fee :
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("\nInternational Shipment");
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
+            Console.WriteLine("--------------------------------");
         }
     }
 
