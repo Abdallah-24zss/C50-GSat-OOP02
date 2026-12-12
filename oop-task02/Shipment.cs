@@ -198,6 +198,14 @@ namespace task1_oop
 
     #endregion
 
+    // Assignment02  Q4 Demonstrate Class Relationships
+    // Inheritance Relationship (IS-A)
+    // Shipment 
+    //   |-- StandardShipment
+    //   |-- ExpressShipment
+    //   |-- InternationalShipment
+    
+
 
     #region Assignment02 Q2 (A) - StandardShipment
 
