@@ -24,6 +24,23 @@
             // making large applications easier to maintain and extend.
 
             #endregion
+
+            #region Q2 (Theoretical)
+
+            // a) Which class is the parent class?
+            // Shipment
+
+            // b) Which class is the child class?
+            // ExpressShipment
+
+            // c) What members are inherited by ExpressShipment?
+            // TrackingCode property
+
+            // d) Why is inheritance better than duplicating the same code in multiple classes?
+
+            // Because inheritance allows code reuse, reduces code duplication, and makes maintenance easier.
+
+            #endregion
         }
     }
 }
