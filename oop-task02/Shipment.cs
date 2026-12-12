@@ -1,0 +1,285 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+
+namespace task1_oop
+{
+
+    public struct DeliveryAddress
+    {
+        public string City;
+        public string Street;
+        public int BuildingNumber;
+
+        public DeliveryAddress(string city, string street, int buildingNumber)
+        {
+            City = city;
+            Street = street;
+            BuildingNumber = buildingNumber;
+        }
+
+        public string GetFullAddress()
+        {
+            return $"{BuildingNumber} {Street}, {City}";
+        }
+    }
+
+
+    #region Q2(practical)
+
+    // Create a Shipment struct with private fields:
+    // TrackingCode, Description, Weight, and DeliveryFee
+
+    // Apply proper encapsulation using public properties:
+    // TrackingCode cannot be null, empty, or whitespace.
+    // Description cannot be null, empty, or whitespace.
+    // Weight must be greater than 0.
+    // DeliveryFee must be greater than 0.
+    // If an invalid value is assigned, keep the previous valid value.
+
+    // Add the following properties:
+    // - TrackingCode: read-only from outside the struct.
+    // - Description: read/write with validation.
+    // - Weight: read/write with validation.
+    // - DeliveryFee: public getter and private setter.
+    // - Destination: public read/write property.
+    // - EstimatedCost: calculated property that returns
+    //   DeliveryFee + (Weight * 5).
+    // - EstimatedCost must not be stored in a separate field.
+
+
+    // Solution
+    public struct Shipment
+    {
+        private string trackingCode;
+        private string description;
+        private double weight;
+        private decimal deliveryFee;
+
+        public string TrackingCode
+        {
+            get
+            {
+                return trackingCode;
+            }
+
+            private set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    trackingCode = value;
+            }
+        }
+
+        public string Description
+        {
+            get
+            {
+                return description;
+            }
+
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    description = value;
+            }
+        }
+
+        public double Weight
+        {
+            get
+            {
+                return weight;
+            }
+
+            set
+            {
+                if (value > 0)
+                    weight = value;
+            }
+        }
+
+        public decimal DeliveryFee
+        {
+            get
+            {
+                return deliveryFee;
+            }
+
+            private set
+            {
+                if (value > 0)
+                    deliveryFee = value;
+            }
+        }
+
+        public DeliveryAddress Destination { get; set; }
+
+        public decimal EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + (decimal)(Weight * 5);
+            }
+        }
+
+
+
+        #region Q3(practical)
+
+        // Add constructor overloading to Shipment:
+
+        // 1. The first constructor receives only trackingCode
+        // It uses default values:
+        // Description = "Unknown", Weight = 1,DeliveryFee = 50, and a default destination
+
+        // 2. The second constructor receives trackingCode,description, weight, deliveryFee, and destination
+        // Each constructor must initialize the object with valid data
+
+
+        // Solution
+        public Shipment(string trackingCode) : this(trackingCode, "Unknown", 1, 50, default)
+        {
+        }
+
+        public Shipment(string trackingCode, string description,double weight, decimal deliveryFee,DeliveryAddress destination)
+        {
+            this.trackingCode = "Unknown";
+            this.description = "Unknown";
+            this.weight = 1;
+            this.deliveryFee = 50;
+            Destination = destination;
+
+            TrackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+        }
+
+        #endregion
+
+        #region Q4(practical)
+
+        // Add the following methods to Shipment:
+
+        // UpdateDeliveryFee(decimal newFee): Updates the fee only when newFee is greater than 0.
+        // PrintShipment():Prints all shipment information, includingthe estimated cost.
+
+
+        // Solution
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight} KG");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+
+        #endregion
+
+    }
+
+    #endregion
+
+
+    #region Q5
+
+    // Create a DeliveryCenter struct
+
+    // Store up to 10 shipments using a private Shipment[] array.
+
+    // Add an integer indexer:
+    // Returns the shipment at the given position.
+    // Allows replacing a shipment.
+    // If the index is invalid, the getter returns default.
+    // If the index is invalid while setting, do nothing.
+
+    // Add a string indexer:
+    //  Returns the first shipment with the matching
+    //  tracking code.
+    //  Returns default if no matching shipment is found.
+
+    // Add a method named AddShipment:
+    //  Adds the shipment to the first available position.
+    //  Returns true if added successfully.
+    //  Returns false if the delivery center is full.
+
+
+    // Solution
+    public struct DeliveryCenter
+    {
+        private Shipment[] shipments;
+
+        public DeliveryCenter()
+        {
+            shipments = new Shipment[10];
+        }
+
+        public Shipment this[int index]
+        {
+            get
+            {
+                if (index >= 0 && index < shipments.Length)
+                {
+                    return shipments[index];
+                }
+
+                return default;
+            }
+
+            set
+            {
+                if (index >= 0 && index < shipments.Length)
+                {
+                    shipments[index] = value;
+                }
+            }
+        }
+
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                for (int i = 0; i < shipments.Length; i++)
+                {
+                    if (!string.IsNullOrWhiteSpace(
+                        shipments[i].TrackingCode) &&
+                        shipments[i].TrackingCode == trackingCode)
+                    {
+                        return shipments[i];
+                    }
+                }
+
+                return default;
+            }
+        }
+
+        public bool AddShipment(Shipment shipment)
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(
+                    shipments[i].TrackingCode))
+                {
+                    shipments[i] = shipment;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    #endregion
+
+}
